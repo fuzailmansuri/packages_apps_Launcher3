@@ -185,5 +185,9 @@
             <intent android:action="android.settings.ACTION_CONTENT_SUGGESTIONS_SETTINGS" />
         </androidx.preference.PreferenceScreen>
 
+        <androidx.preference.PreferenceCategory
+            android:key="smartspace_events"
+            android:title="@string/smartspace_events_title" />
+
     </androidx.preference.PreferenceCategory>
 </androidx.preference.PreferenceScreen>

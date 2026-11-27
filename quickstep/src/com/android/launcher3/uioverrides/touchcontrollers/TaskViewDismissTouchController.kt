@@ -293,13 +293,11 @@ class TaskViewDismissTouchController<CONTAINER, T : BaseState<T>>(
      * at the exact threshold's displacement.
      */
     private fun playDismissThresholdHaptic(displacement: Float) {
-        val dismissThreshold = (DISMISS_THRESHOLD_FRACTION * dismissLength * verticalFactor)
-        val inHapticRange =
-            displacement >= (dismissThreshold - DISMISS_THRESHOLD_HAPTIC_RANGE) &&
-                displacement <= (dismissThreshold + DISMISS_THRESHOLD_HAPTIC_RANGE)
-        if (!inHapticRange) {
+        val dismissThreshold = abs(DISMISS_THRESHOLD_FRACTION * dismissLength)
+        val absDisplacement = abs(displacement)
+        if (absDisplacement < dismissThreshold - DISMISS_THRESHOLD_HAPTIC_RANGE) {
             hasDismissThresholdHapticRun = false
-        } else if (!hasDismissThresholdHapticRun) {
+        } else if (absDisplacement >= dismissThreshold && !hasDismissThresholdHapticRun) {
             MSDLPlayerWrapper.INSTANCE.get(recentsView.context)
                 .playToken(MSDLToken.SWIPE_THRESHOLD_INDICATOR)
             hasDismissThresholdHapticRun = true

@@ -209,6 +209,7 @@ public class SettingsActivity extends FragmentActivity
         private Preference mShowGoogleAppPref;
         private Preference mShowGoogleBarPref;
         private ListPreference mSearchProviderPref;
+        private SmartspaceSettings mSmartspace;
 
         @Override
         public void onCreate(@Nullable Bundle savedInstanceState) {
@@ -258,6 +259,8 @@ public class SettingsActivity extends FragmentActivity
                     screen.removePreference(preference);
                 }
             }
+
+            mSmartspace = new SmartspaceSettings(this);
 
             // If the target preference is not in the current preference screen, find the parent
             // preference screen that contains the target preference and set it as the preference
@@ -484,6 +487,9 @@ public class SettingsActivity extends FragmentActivity
         @Override
         public void onResume() {
             super.onResume();
+            if (mSmartspace != null) {
+                mSmartspace.start();
+            }
 
             if (isAdded() && !mPreferenceHighlighted) {
                 PreferenceHighlighter highlighter = createHighlighter();
@@ -496,6 +502,14 @@ public class SettingsActivity extends FragmentActivity
             if (mRestartOnResume) {
                 recreateActivityNow();
             }
+        }
+
+        @Override
+        public void onPause() {
+            if (mSmartspace != null) {
+                mSmartspace.stop();
+            }
+            super.onPause();
         }
 
         @Override

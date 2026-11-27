@@ -270,6 +270,8 @@ constructor(
                 dismissedTaskView.secondaryDismissTranslationProperty
             )
         var previousDisplacement = taskDismissFloatProperty.getValue(dismissedTaskView)
+        var hasPlayedThresholdHaptic =
+            abs(previousDisplacement) >= abs(dismissedTaskData.dismissThreshold)
         // Animate dismissed task towards dismissal or rest state.
         val dismissedTaskViewSpringAnimation =
             SpringAnimation(dismissedTaskView, taskDismissFloatProperty)
@@ -279,13 +281,12 @@ constructor(
                 )
                 .setStartVelocity(dismissedTaskData.startVelocity)
                 .addUpdateListener { animation, currentDisplacement, _ ->
-                    // Play haptic as task crosses dismiss threshold from above or below.
-                    val previousBeyondThreshold =
-                        abs(previousDisplacement) >= abs(dismissedTaskData.dismissThreshold)
+                    // Play haptic once if task crosses dismiss threshold during settling.
                     val currentBeyondThreshold =
                         abs(currentDisplacement) >= abs(dismissedTaskData.dismissThreshold)
-                    if (previousBeyondThreshold != currentBeyondThreshold) {
+                    if (!hasPlayedThresholdHaptic && isDismissing && currentBeyondThreshold) {
                         msdlPlayerWrapper.playToken(MSDLToken.SWIPE_THRESHOLD_INDICATOR)
+                        hasPlayedThresholdHaptic = true
                     }
                     previousDisplacement = currentDisplacement
 

@@ -446,7 +446,13 @@ public class Workspace<T extends View & PageIndicator> extends PagedView<T>
         mWorkspaceFadeInAdjacentScreens = grid.shouldFadeAdjacentWorkspaceScreens();
 
         Rect padding = grid.getWorkspaceProfile().getWorkspacePadding();
-        setPadding(padding.left, padding.top, padding.right, padding.bottom);
+        int topPadding = padding.top;
+        if (com.android.launcher3.LauncherPrefs.SHOW_SMARTSPACE.get(getContext())) {
+            topPadding = Math.max(topPadding,
+                    com.android.launcher3.smartspace.AtAGlanceView.reservedTopPadding(
+                            getContext(), insets.top));
+        }
+        setPadding(padding.left, topPadding, padding.right, padding.bottom);
         mInsets.set(insets);
 
         if (mWorkspaceFadeInAdjacentScreens) {

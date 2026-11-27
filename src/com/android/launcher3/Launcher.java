@@ -403,6 +403,7 @@ public class Launcher extends StatefulActivity<LauncherState>
 
     private boolean mWasImeOpened = false;
     private boolean mNeedsRestart = false;
+    private com.android.launcher3.smartspace.AtAGlanceView mAtAGlance;
     private boolean mAlwaysShowDots = false;
 
     private final OnSharedPreferenceChangeListener mSharedPrefListener =
@@ -1157,6 +1158,9 @@ public class Launcher extends StatefulActivity<LauncherState>
         mLauncherUiState.setIsResumedActivity(true);
         DragView.removeAllViews(this);
         mOverlayManager.onActivityResumed();
+        if (mAtAGlance != null) {
+            mAtAGlance.setResumed(true);
+        }
         TraceHelper.INSTANCE.endSection();
 
         if (mNeedsRestart) {
@@ -1177,6 +1181,9 @@ public class Launcher extends StatefulActivity<LauncherState>
 
         mAppWidgetHolder.setActivityResumed(false);
         mOverlayManager.onActivityPaused();
+        if (mAtAGlance != null) {
+            mAtAGlance.setResumed(false);
+        }
     }
 
     /**
@@ -1261,6 +1268,7 @@ public class Launcher extends StatefulActivity<LauncherState>
 
         mItemInflater = new ItemInflater<>(this, mAppWidgetHolder, getItemOnClickListener(),
                 mFocusHandler, new CellLayout(mWorkspace.getContext(), mWorkspace));
+        mAtAGlance = com.android.launcher3.smartspace.AtAGlanceView.attach(this);
     }
 
     /**
